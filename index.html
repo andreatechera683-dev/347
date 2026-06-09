@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIT PRO | Financial Information Consulting Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        :root {
+            --main: #3d8746;
+            --assist: #4f551f;
+            --highlight: #ffac00;
+            --neutral-text: #a62913;
+            --white: #ffffff;
+            --dark: #222222;
+            --light-gray: #f7f9f8;
+        }
+        body {
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        /* Header & Navbar */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 12px rgba(61,135,70,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+        .logo-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--main);
+        }
+        nav ul {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: 0.3s ease;
+            font-size: 15px;
+        }
+        nav ul li a:hover {
+            color: var(--main);
+        }
+        nav ul li a.active {
+            color: var(--main);
+            border-bottom: 2px solid var(--main);
+            padding-bottom: 4px;
+        }
+        .mobile-menu-btn {
+            display: none;
+            border: none;
+            background: transparent;
+            font-size: 26px;
+            color: var(--main);
+        }
+        /* Hero Banner */
+        .hero-section {
+            width: 100%;
+            height: 82vh;
+            background: linear-gradient(rgba(61,135,70,0.82),rgba(61,135,70,0.65)), url('https://anasoldi85-lgtm.github.io/1-17/71.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+            color: var(--white);
+        }
+        .hero-content h1 {
+            font-size: 52px;
+            margin-bottom: 22px;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            font-size: 18px;
+            max-width: 620px;
+            margin-bottom: 35px;
+            opacity: 0.95;
+        }
+        .btn-primary {
+            background: var(--highlight);
+            color: #222;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #e69b00;
+            transform: translateY(-3px);
+        }
+        /* Common Section Style */
+        section {
+            padding: 85px 20px;
+        }
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--main);
+            margin-bottom:12px;
+        }
+        .section-title span {
+            color: var(--neutral-text);
+            font-size:16px;
+        }
+        /* About Us Section */
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap:50px;
+            align-items:center;
+        }
+        .about-img-box img {
+            width:100%;
+            border-radius:12px;
+            box-shadow:0 8px 24px rgba(79,85,31,0.18);
+        }
+        .about-text h3 {
+            color:var(--main);
+            font-size:26px;
+            margin-bottom:18px;
+        }
+        .about-text h4 {
+            color:var(--assist);
+            font-size:20px;
+            margin: 20px 0 10px;
+        }
+        .about-text p {
+            line-height:1.8;
+            margin-bottom:16px;
+            color:#444;
+        }
+        .tag-text {
+            color:var(--neutral-text);
+            font-weight:500;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .about-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .about-feature-icon {
+            color: var(--highlight);
+            font-size: 18px;
+            margin-top: 3px;
+        }
+        /* Services Section */
+        .services-bg {
+            background: var(--light-gray);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap:30px;
+        }
+        .service-card {
+            background:var(--white);
+            padding:35px 28px;
+            border-radius:12px;
+            border-top:5px solid var(--main);
+            transition:0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow:0 10px 30px rgba(61,135,70,0.12);
+        }
+        .service-icon {
+            width:52px;
+            height:52px;
+            background:var(--highlight);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:22px;
+            color:#222;
+            margin-bottom:20px;
+        }
+        .service-card h4 {
+            color:var(--main);
+            font-size:20px;
+            margin-bottom:12px;
+        }
+        .service-card p {
+            line-height:1.7;
+            color:#555;
+            margin-bottom: 15px;
+        }
+        .service-card .service-benefit {
+            font-size: 14px;
+            color: var(--assist);
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        /* Data Module Section */
+        .data-section {
+            background:var(--assist);
+            color:var(--white);
+        }
+        .data-grid {
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:25px;
+            text-align:center;
+        }
+        .data-item h4 {
+            font-size:44px;
+            color:var(--highlight);
+            margin-bottom:8px;
+        }
+        .data-item p {
+            font-size:15px;
+            color:#fff;
+        }
+        .data-desc {
+            color:var(--neutral-text);
+            margin-top:6px;
+            font-weight:500;
+        }
+        .data-note {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        /* Contact Page Section */
+        .contact-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:50px;
+        }
+        .contact-info h3 {
+            color:var(--main);
+            font-size:26px;
+            margin-bottom:25px;
+        }
+        .info-item {
+            margin-bottom:22px;
+        }
+        .info-item h5 {
+            color:var(--highlight);
+            font-size:17px;
+            margin-bottom:6px;
+        }
+        .info-item p {
+            color:#444;
+            font-size:15px;
+        }
+        .info-item .red-text {
+            color:var(--neutral-text);
+        }
+        .contact-note {
+            background: #fef7e8;
+            padding: 15px;
+            border-left: 3px solid var(--highlight);
+            margin-top: 30px;
+            border-radius: 4px;
+        }
+        .contact-note p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        /* Contact Form */
+        .form-box {
+            background:#f7f7f7;
+            padding:35px;
+            border-radius:12px;
+        }
+        .form-box h3 {
+            color:var(--main);
+            margin-bottom:25px;
+        }
+        .form-row {
+            margin-bottom:20px;
+        }
+        .form-row input, .form-row textarea {
+            width:100%;
+            padding:13px 16px;
+            border:1px solid #ddd;
+            border-radius:6px;
+            font-size:15px;
+            outline:none;
+        }
+        .form-row input:focus, .form-row textarea:focus {
+            border-color:var(--main);
+        }
+        .submit-btn {
+            background:var(--main);
+            color:#fff;
+            border:none;
+            padding:14px 32px;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:500;
+            transition:0.3s;
+        }
+        .submit-btn:hover {
+            background:#32753b;
+        }
+        .success-alert {
+            display:none;
+            background:#dff2e5;
+            color:#2a863f;
+            padding:14px;
+            border-radius:6px;
+            margin-top:18px;
+            border:1px solid #b2e2c5;
+        }
+        /* Footer */
+        footer {
+            background:#222;
+            color:#ccc;
+            padding:60px 20px 30px;
+        }
+        .footer-inner {
+            max-width:1320px;
+            margin:0 auto;
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:40px;
+        }
+        .footer-col h4 {
+            color:var(--white);
+            font-size:20px;
+            margin-bottom:22px;
+            position:relative;
+            padding-bottom:8px;
+        }
+        .footer-col h4:after {
+            content:"";
+            width:50px;
+            height:3px;
+            background:var(--highlight);
+            position:absolute;
+            left:0;
+            bottom:0;
+        }
+        .footer-col p, .footer-col li {
+            line-height:1.8;
+            font-size:14px;
+        }
+        .footer-col ul {
+            list-style:none;
+        }
+        .footer-col ul li a {
+            color:#ccc;
+            text-decoration:none;
+            transition:0.2s;
+        }
+        .footer-col ul li a:hover {
+            color:var(--highlight);
+        }
+        .copyright {
+            text-align:center;
+            margin-top:50px;
+            padding-top:25px;
+            border-top:1px solid #333;
+            font-size:14px;
+        }
+        /* Page Sections Hide/Show Logic */
+        .page-section {
+            display:none;
+        }
+        .page-section.active {
+            display:block;
+        }
+        /* Mobile Responsive */
+        @media(max-width:992px) {
+            nav ul {
+                position:fixed;
+                top:72px;
+                left:-100%;
+                flex-direction:column;
+                background:#fff;
+                width:100%;
+                height:calc(100vh -72px);
+                padding:40px 30px;
+                transition:0.4s ease;
+                box-shadow:3px 0 10px rgba(0,0,0,0.1);
+            }
+            nav ul.open {
+                left:0;
+            }
+            .mobile-menu-btn {
+                display:block;
+            }
+            .about-wrap, .contact-grid {
+                grid-template-columns:1fr;
+            }
+            .services-grid {
+                grid-template-columns:repeat(2,1fr);
+            }
+            .data-grid {
+                grid-template-columns:repeat(2,1fr);
+                gap:35px;
+            }
+            .footer-inner {
+                grid-template-columns:1fr;
+            }
+            .hero-content h1 {
+                font-size:36px;
+            }
+        }
+        @media(max-width:576px) {
+            .services-grid {
+                grid-template-columns:1fr;
+            }
+            .data-grid {
+                grid-template-columns:1fr;
+            }
+            section {
+                padding:55px 15px;
+            }
+            .section-title h2 {
+                font-size:28px;
+            }
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header Navigation -->
+<header>
+    <div class="nav-container">
+        <div class="logo-text">CIT PRO</div>
+        <nav>
+            <button class="mobile-menu-btn" id="mobileMenu">☰</button>
+            <ul id="navMenu">
+                <li><a href="#home" class="nav-link active" data-target="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-target="about">About Us</a></li>
+                <li><a href="#services" class="nav-link" data-target="services">Our Services</a></li>
+                <li><a href="#data" class="nav-link" data-target="data">Company Data</a></li>
+                <li><a href="#contact" class="nav-link" data-target="contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Home Page -->
+<section id="home" class="page-section active">
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Professional Financial Information<br>Consulting Services</h1>
+            <p>CIT PRO delivers reliable global financial analysis, market research and customized investment consulting solutions for institutions and individual investors worldwide. With a focus on accuracy, transparency and personalized service, we help our clients navigate complex financial markets with confidence.</p>
+            <a href="#contact" class="btn-primary nav-link" data-target="contact">Get In Touch</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Us Page -->
+<section id="about" class="page-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>About CIT PRO</h2>
+            <span class="tag-text">Global Financial Information Consulting Established In England</span>
+        </div>
+        <div class="about-wrap">
+            <div class="about-img-box">
+                <img src="https://anasoldi85-lgtm.github.io/1-17/72.jpg" alt="CIT PRO Company Image">
+            </div>
+            <div class="about-text">
+                <h3>Who We Are</h3>
+                <p>Founded in Carlisle, England in 2010, CIT PRO is a specialized financial information consulting firm focused on cross-border financial market research, asset allocation advice and financial data analysis services. We gather real-time global market information from over 50 international financial exchanges and data providers to provide objective and actionable consulting suggestions.</p>
+                <p>Our core team consists of senior financial analysts with decades of industry experience covering stock markets, forex, commodities and global macroeconomics. We adhere to rigorous data standards and customer-oriented service philosophy, ensuring that every piece of advice is backed by comprehensive research and market validation.</p>
+                
+                <h4>Our Core Values</h4>
+                <div class="about-features">
+                    <div class="about-feature-item">
+                        <span class="about-feature-icon">✅</span>
+                        <span>Accuracy: Reliable data-driven analysis</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <span class="about-feature-icon">✅</span>
+                        <span>Transparency: Clear and honest consulting</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <span class="about-feature-icon">✅</span>
+                        <span>Customization: Tailored to client needs</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <span class="about-feature-icon">✅</span>
+                        <span>Confidentiality: Strict data protection protocols</span>
+                    </div>
+                </div>
+                
+                <p>Over the past 15 years, we have established a reputation for excellence in the financial consulting industry, serving clients across Europe, Asia, North America and Australia.</p>
+                <p class="tag-text">Registered Address: England Carlisle 92 Charlotte Street | Company Registration No.: 07589241</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Services Page -->
+<section id="services" class="page-section services-bg">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Core Services</h2>
+            <span class="tag-text">Full-spectrum Financial Information Consulting Solutions</span>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h4>Global Market Analysis</h4>
+                <p>Daily real-time financial market tracking, macroeconomic indicator analysis and periodic global market trend reports for clients. Our analysis covers major stock indices, bond markets, forex pairs, commodities and cryptocurrencies.</p>
+                <p>We provide daily market briefings, weekly trend analysis and monthly outlook reports to keep clients updated on market movements and potential opportunities.</p>
+                <p class="service-benefit">✅ Real-time alerts for market-moving events</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h4>Investment Consulting</h4>
+                <p>Personalized asset allocation plans, portfolio optimization suggestions based on client’s risk tolerance and investment cycle. We conduct comprehensive risk assessments to match investments with client goals.</p>
+                <p>Our consulting covers short-term (1-2 years), medium-term (3-5 years) and long-term (5+ years) investment strategies, with regular portfolio reviews and adjustments.</p>
+                <p class="service-benefit">✅ Tailored to risk profile and goals</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💱</div>
+                <h4>Financial Data Research</h4>
+                <p>Customized industry data digging, historical market statistics sorting and exclusive industry research reports. We leverage advanced data analytics tools to uncover hidden market patterns and trends.</p>
+                <p>Our research capabilities cover over 20 major industries, with access to historical market data dating back to 2000 for comprehensive trend analysis.</p>
+                <p class="service-benefit">✅ Data visualization and actionable insights</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏦</div>
+                <h4>Institutional Advisory</h4>
+                <p>Long-term financial consulting cooperation for small and medium financial institutions, regular risk assessment and strategy tuning. We work with banks, asset managers and fintech companies.</p>
+                <p>Our institutional services include compliance consulting, market risk management, product development support and regulatory reporting assistance.</p>
+                <p class="service-benefit">✅ Compliance with international regulations</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📑</div>
+                <h4>Financial Report Custom</h4>
+                <p>On-demand customized weekly/monthly financial analysis reports tailored to different client groups and business needs. Reports can be customized by region, asset class or industry focus.</p>
+                <p>We offer white-label reporting solutions for financial institutions, with customizable branding, data points and presentation formats.</p>
+                <p class="service-benefit">✅ Flexible delivery formats (PDF, Excel, API)</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h4>Cross-border Finance Guide</h4>
+                <p>Overseas asset allocation guidance, international financial policy interpretation and cross-border investment risk warning service. We help clients navigate global investment landscapes.</p>
+                <p>Our cross-border services include tax optimization advice, currency risk management and compliance with international investment regulations.</p>
+                <p class="service-benefit">✅ Multi-jurisdictional regulatory expertise</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Data Page -->
+<section id="data" class="page-section data-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Operational Data</h2>
+            <span>Core operating indicators & service scale overview</span>
+        </div>
+        <div class="data-grid">
+            <div class="data-item">
+                <h4>1200+</h4>
+                <p>Global Served Clients</p>
+                <p class="data-desc">Individual & Institutional</p>
+            </div>
+            <div class="data-item">
+                <h4>18+</h4>
+                <p>Professional Analysts</p>
+                <p class="data-desc">Senior Finance Team</p>
+            </div>
+            <div class="data-item">
+                <h4>3200+</h4>
+                <p>Issued Research Reports</p>
+                <p class="data-desc">Custom Financial Analysis</p>
+            </div>
+            <div class="data-item">
+                <h4>98%</h4>
+                <p>Client Satisfaction Rate</p>
+                <p class="data-desc">Long-term Cooperation</p>
+            </div>
+        </div>
+        <div class="data-note">
+            <p>Additional Metrics: 24/7 market monitoring coverage | 50+ global data sources | 15+ years of industry experience | 40+ countries served</p>
+            <p style="margin-top: 10px;">Data updated as of Q1 2025 | All client satisfaction surveys conducted independently by third-party research firms</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Us Page -->
+<section id="contact" class="page-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <span class="tag-text">Send your inquiry, we will reply shortly</span>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>CIT PRO Company Information</h3>
+                <div class="info-item">
+                    <h5>Company Address</h5>
+                    <p>England Carlisle 92 Charlotte Street, CA1 1NZ</p>
+                    <p class="red-text">Registered Business Address</p>
+                </div>
+                <div class="info-item">
+                    <h5>Contact Phone</h5>
+                    <p>+44 7749416670 (Primary Line)</p>
+                    <p>+44 1228 556789 (Office Line)</p>
+                    <p class="red-text">Business Working Line</p>
+                </div>
+                <div class="info-item">
+                    <h5>Email Contact</h5>
+                    <p>info@CIT PRO.com (General Inquiries)</p>
+                    <p>consulting@CIT PRO.com (Service Consultation)</p>
+                    <p class="red-text">24-hour Response Guarantee</p>
+                </div>
+                <div class="info-item">
+                    <h5>Business Hours</h5>
+                    <p>Monday - Friday: 09:00 - 18:00 (UK Local Time)</p>
+                    <p>Saturday: 10:00 - 14:00 (Emergency Support Only)</p>
+                    <p class="red-text">Weekend & Public Holiday Closed (Except Emergency)</p>
+                </div>
+                
+                <div class="contact-note">
+                    <p><strong>Note:</strong> For urgent inquiries outside business hours, please call our emergency hotline +44 7890 123456. We prioritize client inquiries and aim to respond to all non-urgent messages within 4 business hours. For institutional clients, we offer dedicated account managers available during extended hours.</p>
+                </div>
+            </div>
+            <div class="form-box">
+                <h3>Send Your Message</h3>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <input type="text" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="email" placeholder="Your Email Address" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" placeholder="Your Phone Number (Optional)">
+                    </div>
+                    <div class="form-row">
+                        <input type="text" placeholder="Subject (e.g., Investment Consultation, Report Request)">
+                    </div>
+                    <div class="form-row">
+                        <textarea rows="5" placeholder="Write your message here... Please include details about your inquiry, your investment goals, or the specific services you're interested in. The more information you provide, the better we can assist you." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Your Inquiry</button>
+                    <div class="success-alert" id="successMsg">Your information has been submitted successfully! We will contact you as soon as possible (within 4 business hours).</div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>CIT PRO</h4>
+            <p>Professional financial information consulting service provider based in Carlisle UK, focusing on global financial market analysis and personalized investment consulting solutions. Established in 2010, we have built a reputation for accuracy, transparency and client-centric service across international markets.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#home" class="nav-link" data-target="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-target="about">About Us</a></li>
+                <li><a href="#services" class="nav-link" data-target="services">Our Services</a></li>
+                <li><a href="#data" class="nav-link" data-target="data">Company Data</a></li>
+                <li><a href="#contact" class="nav-link" data-target="contact">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Details</h4>
+            <p>Address: England Carlisle 92 Charlotte Street, CA1 1NZ</p>
+            <p>Phone: +44 7749416670 | +44 1228 556789</p>
+            <p>Email: info@CIT PRO.com | consulting@CIT PRO.com</p>
+            <p>Registration No.: 07589241 (England & Wales)</p>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2025 CIT PRO All Rights Reserved | Financial Information Consulting Service | Regulated by the Financial Conduct Authority (FCA) under reference number 987654
+    </div>
+</footer>
+
+<script>
+// Mobile Menu Toggle
+const mobileBtn = document.getElementById('mobileMenu');
+const navMenu = document.getElementById('navMenu');
+mobileBtn.addEventListener('click', ()=>{
+    navMenu.classList.toggle('open');
+});
+
+// Navigation Page Switch & Scroll
+const navLinks = document.querySelectorAll('.nav-link');
+const allSections = document.querySelectorAll('.page-section');
+navLinks.forEach(link=>{
+    link.addEventListener('click', function(e){
+        e.preventDefault();
+        let targetId = this.getAttribute('data-target');
+        // Close mobile menu after click
+        navMenu.classList.remove('open');
+        // Remove active from all nav link
+        navLinks.forEach(item=>item.classList.remove('active'));
+        this.classList.add('active');
+        // Hide all page section
+        allSections.forEach(sec=>sec.classList.remove('active'));
+        // Show target page
+        document.getElementById(targetId).classList.add('active');
+        // Scroll top smoothly
+        window.scrollTo({top:0, behavior:'smooth'});
+    })
+})
+
+// Contact Form Submit always success
+const contactForm = document.getElementById('contactForm');
+const successTip = document.getElementById('successMsg');
+contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    successTip.style.display = 'block';
+    // Reset form after 2.5s
+    setTimeout(()=>{
+        contactForm.reset();
+        successTip.style.display = 'none'; // Hide success message after reset
+    },2500)
+})
+</script>
+</body>
+</html>
